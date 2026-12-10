@@ -1,224 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101322">
-  <meta name="description" content="Convert photos to PDF in your browser. Arrange, rotate, preview and download private PDFs for free.">
-  <title>Photo to PDF — DK Tools</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c6cff'/%3E%3Cpath d='M28 18h30l16 16v48H28z' fill='white'/%3E%3Cpath d='M58 18v18h16M37 52h28M37 63h28' stroke='%237c6cff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-  <style>
-    :root{color-scheme:dark;--bg:#0b0e19;--panel:#141929;--panel2:#1a2033;--line:#293149;--muted:#929bb3;--text:#f4f6ff;--purple:#8978ff;--cyan:#53d9d0;--danger:#ff7185}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#29234e 0,transparent 36%),radial-gradient(ellipse at 100% 15%,#14353b 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-    button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);font-family:'Space Grotesk';font-weight:700;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a18aff,#6554ed);display:grid;place-items:center;box-shadow:0 8px 28px #7564ff44}.logo svg{width:22px}.brand small{display:block;font:600 10px 'DM Sans';letter-spacing:1.8px;color:var(--muted);margin-top:1px}.topright{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:#51d6a1;border-radius:50%;box-shadow:0 0 10px #51d6a1}
-    .hero{text-align:center;padding:54px 0 30px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8a7cff55;background:#8a7cff14;border-radius:99px;padding:7px 12px;color:#c4bcff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.hero h1{font:700 clamp(34px,6vw,56px)/1.08 'Space Grotesk';letter-spacing:-2px;margin:19px 0 12px}.gradient{background:linear-gradient(95deg,#a99aff,#62ddd5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 auto;max-width:570px}
-    .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0 25px}.tab{border:1px solid var(--line);background:#111625;color:var(--muted);padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700}.tab.active{color:white;background:#8171ff20;border-color:#8e7dff88}
-    .workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#171e30f2,#111727f5);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 20px 60px #0002}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel-head h2{font:700 17px 'Space Grotesk';margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}.count{font-size:11px;color:#c5bdff;background:#8171ff1c;padding:6px 9px;border-radius:20px}
-    .dropzone{border:1.5px dashed #625b91;background:linear-gradient(135deg,#8877ff0d,#50d8d00a);border-radius:15px;padding:30px 16px;text-align:center;transition:.2s}.dropzone.over{border-color:var(--cyan);background:#53d9d01b}.upload-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:#8877ff20;color:#b7aaff;display:grid;place-items:center}.upload-icon svg{width:24px}.dropzone strong{display:block;font-size:14px}.dropzone p{font-size:12px;color:var(--muted);margin:7px 0 15px}.primary,.secondary,.ghost,.danger{border:0;border-radius:11px;padding:11px 15px;font-weight:700;font-size:12px;transition:.18s}.primary{background:linear-gradient(100deg,#8d7bff,#6d61ed);color:white;box-shadow:0 8px 22px #7665ff35}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary{background:#232b40;border:1px solid #35405b;color:#e8ebff}.ghost{background:transparent;border:1px solid var(--line);color:#c4cbe0}.danger{background:#ff71851a;color:#ff9baa;border:1px solid #ff718533;padding:8px 10px}.hint{font-size:10px;color:#7f8aa5;margin-top:12px}
-    .filelist{display:grid;gap:9px;margin-top:15px}.empty{padding:20px;text-align:center;color:#77829c;font-size:12px;border:1px dashed #303951;border-radius:12px}.file{display:grid;grid-template-columns:22px 48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px;background:#ffffff06;border:1px solid #ffffff0d;border-radius:12px;min-width:0}.drag{color:#66718d;font-size:17px;cursor:grab;text-align:center}.thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#252d40}.filename{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filesize{font-size:10px;color:var(--muted);margin-top:4px}.fileactions{display:flex;gap:5px}.mini{width:28px;height:28px;border:1px solid #303a53;background:#20283b;color:#dce1f5;border-radius:8px;font-size:13px}.mini:hover{border-color:#8978ff;color:white}.mini.remove{color:#ff91a0}
-    .settings h2{font:700 17px 'Space Grotesk';margin:0 0 5px}.setting{margin-top:17px}.setting label{display:flex;justify-content:space-between;color:#dce1f5;font-size:12px;font-weight:600;margin-bottom:8px}.setting label span{color:var(--muted);font-weight:500}.setting select,.setting input[type=text]{width:100%;background:#0e1422;color:#f1f3ff;border:1px solid #303a53;border-radius:10px;padding:11px 12px;outline:none}.setting select:focus,.setting input:focus{border-color:#8d7bff}.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}.seg button{background:#0e1422;border:1px solid #303a53;border-radius:9px;padding:10px;color:#9ca7c0;font-size:11px}.seg button.selected{border-color:#8d7bff;background:#8d7bff1b;color:white}.range{width:100%;accent-color:#8d7bff}.rangeval{font-size:11px;color:#c2baff}.checkrow{display:flex;align-items:center;gap:9px;color:#bac3d9;font-size:11px;margin-top:13px}.checkrow input{accent-color:#8978ff}
-    .generate{width:100%;margin-top:22px;padding:14px;font-size:13px}.status{font-size:11px;color:var(--muted);text-align:center;min-height:17px;margin-top:10px}.privacy{display:flex;gap:9px;align-items:flex-start;margin-top:15px;padding:12px;background:#53d9d00b;border:1px solid #53d9d022;border-radius:11px;color:#9eafbb;font-size:10px;line-height:1.5}.privacy b{color:#76ded4}
-    .merge-panel{display:none;max-width:720px;margin:0 auto}.merge-drop{margin-top:15px}.merge-list{display:grid;gap:8px;margin-top:14px}.merge-file{padding:12px;border:1px solid var(--line);border-radius:10px;background:#ffffff06;display:flex;justify-content:space-between;font-size:12px;gap:10px}.merge-file small{color:var(--muted)}.merge-panel .primary{margin-top:18px;width:100%}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 55px}.feature{display:flex;gap:11px;padding:15px;background:#ffffff05;border:1px solid #ffffff0c;border-radius:13px}.ficon{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:#8d7bff18;display:grid;place-items:center}.feature b{font-size:11px;display:block}.feature span{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}
-    footer{border-top:1px solid #ffffff12;padding:22px 0 30px;color:#7f8aa5;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#050711dc;backdrop-filter:blur(8px);z-index:5;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{width:min(850px,100%);height:min(85vh,800px);background:#141a2a;border:1px solid #3a4562;border-radius:17px;display:flex;flex-direction:column;overflow:hidden}.modalhead{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.modal iframe{border:0;flex:1;background:white}.close{background:#263049;border:0;color:white;border-radius:8px;padding:7px 10px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202a40;border:1px solid #52617f;padding:11px 16px;border-radius:11px;font-size:12px;z-index:10;transition:.25s;box-shadow:0 10px 35px #0007}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:760px){.workspace{grid-template-columns:1fr}.hero{padding:39px 0 24px}.panel{padding:16px}.features{grid-template-columns:1fr 1fr}.topright{font-size:10px}.file{grid-template-columns:15px 42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.fileactions{gap:3px}.mini{width:25px;height:27px}}
-    @media(max-width:430px){.wrap{width:min(100% - 22px,1120px)}.hero h1{letter-spacing:-1.5px}.features{grid-template-columns:1fr}.tabs{margin-bottom:17px}.tab{padding:10px 13px}.topbar{height:66px}}
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b18">
+<meta name="description" content="DK Photo to PDF — convert and merge PDFs privately in your browser.">
+<title>DK Photo to PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b18;--panel:#11182b;--line:#29334e;--muted:#9ba7c2;--white:#f7f8ff;--violet:#9b7bff;--cyan:#55e4e0;--pink:#ff83c8;--green:#55dfa9}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 5%,#39265c70,transparent 35%),radial-gradient(ellipse at 90% 30%,#124b5360,transparent 32%),var(--bg)}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}.hero{text-align:center;padding:58px 0 28px}.brandbox{display:inline-block;padding:20px 34px;border-radius:22px;background:linear-gradient(115deg,#6546d9,#a34acb 52%,#168caa);box-shadow:0 0 55px #865eff45,0 15px 40px #0005;position:relative;overflow:hidden}.brandbox:after{content:"";position:absolute;inset:-80% -40%;background:linear-gradient(110deg,transparent 43%,#ffffff25 50%,transparent 57%);animation:shine 5s linear infinite}.brandbox h1{position:relative;z-index:1;font:700 clamp(27px,6vw,48px)/1.1 'Space Grotesk';letter-spacing:-1.8px;margin:0;color:white;text-shadow:0 3px 20px #17102b70}.brandbox small{position:relative;z-index:1;display:block;margin-top:8px;font-size:10px;letter-spacing:4px;font-weight:800;color:#e9ddff}@keyframes shine{to{transform:translateX(65%)}}.welcome{width:min(600px,100%);margin:23px auto 19px;padding:15px 20px;border:1px solid #ed9bdc55;border-radius:15px;background:linear-gradient(100deg,#49235c,#713b72,#45316f);box-shadow:0 10px 35px #a34acb20;animation:welcomeIn .8s both}.welcome strong{display:block;color:#ffd9f1;font:700 19px 'Space Grotesk';margin-bottom:4px}.welcome p{margin:0;color:#f2dff2;font-size:13px;line-height:1.6}@keyframes welcomeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.ticker{height:24px;overflow:hidden;color:#b9c6e4;font-size:10px;font-weight:800;letter-spacing:2.5px}.ticker span{display:block;animation:slide 12s ease-in-out infinite}@keyframes slide{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-24px)}50%,70%{transform:translateY(-48px)}75%,95%{transform:translateY(-72px)}100%{transform:translateY(0)}}.tabs{display:flex;justify-content:center;gap:10px;margin:14px 0 22px}.tab{padding:12px 19px;border:1px solid var(--line);border-radius:12px;background:#11182bcc;color:#aeb9d3;font-weight:700;font-size:13px;transition:.2s}.tab.active{color:white;border-color:#9b7bff;background:linear-gradient(110deg,#8b68ff40,#4bdad326);box-shadow:0 0 25px #8b68ff22}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr);gap:16px;align-items:start}.panel{background:linear-gradient(150deg,#151d32f5,#101729f5);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 55px #0003}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.head h2,.settings h2{font:700 17px 'Space Grotesk';margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}.count{white-space:nowrap;padding:6px 10px;border-radius:30px;background:#9b7bff20;color:#c9bcff;font-size:11px}.drop{border:1.5px dashed #8170bd;background:linear-gradient(130deg,#9877ff12,#55e4e00c);border-radius:15px;padding:26px 14px;text-align:center;transition:.2s}.drop.over{border-color:var(--cyan);background:#55e4e01a}.uploadIcon{width:48px;height:48px;margin:0 auto 10px;display:grid;place-items:center;border-radius:15px;background:#9678ff24;color:#c9baff;font-size:25px}.drop strong{font-size:14px}.drop p{margin:6px 0 14px;color:var(--muted);font-size:12px}.btn{border:0;border-radius:12px;padding:12px 17px;font-size:12px;font-weight:800;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.create{color:white;background:linear-gradient(105deg,#8c67ff,#b14ecb 55%,#258fca);box-shadow:0 8px 25px #8d65ff55}.secondary{color:#e8eaff;background:#202b45;border:1px solid #3a4868}.ghost{background:transparent;border:1px solid #36415c;color:#bdc7df}.hint{font-size:10px;color:#8996b2;margin-top:11px}.list{display:grid;gap:8px;margin-top:13px}.empty{padding:18px;text-align:center;border:1px dashed #34405d;border-radius:12px;color:#8996b2;font-size:12px}.file{display:grid;grid-template-columns:18px 48px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px;border:1px solid #ffffff12;background:#ffffff06;border-radius:12px}.thumb{width:48px;height:48px;object-fit:contain;background:#080d1a;border-radius:8px}.fname{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fmeta{font-size:10px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:4px}.mini{width:27px;height:27px;border-radius:8px;border:1px solid #394563;background:#202a40;color:#e6eaff}.mini.remove{color:#ff9cac}.settings h2{margin-bottom:5px}.setting{margin-top:16px}.setting label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px}.setting label span{color:var(--muted);font-weight:500}.setting select,.setting input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid #35415e;background:#0a1120;color:white;outline:none}.setting select:focus,.setting input:focus{border-color:var(--violet)}.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}.seg button{padding:10px 6px;border-radius:9px;background:#0b1221;border:1px solid #34405c;color:#aeb9d3;font-size:11px}.seg button.selected{background:#9272ff25;border-color:#9b7bff;color:white}.range{width:100%;accent-color:#9b7bff}.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:11px;color:#c7d0e4}.check input{accent-color:#9b7bff}.generate{width:100%;margin-top:20px;padding:14px}.status{text-align:center;color:var(--muted);font-size:11px;min-height:17px;margin-top:10px}.privacy{margin-top:14px;padding:12px;border-radius:11px;background:#55e4e00b;border:1px solid #55e4e022;color:#a9bdc6;font-size:10px;line-height:1.55}.privacy b{color:#7ce9dc}.merge{display:none;max-width:760px;margin:0 auto}.merge .drop{margin-top:14px}.mergeFile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff15;background:#ffffff07;border-radius:11px;font-size:12px}.mergeFile small{color:var(--muted)}.merge .generate{margin-top:16px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:23px 0 45px}.feature{padding:14px;border:1px solid #ffffff12;background:#ffffff06;border-radius:13px}.feature b{display:block;font-size:11px}.feature span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}footer{border-top:1px solid #ffffff14;padding:20px 0 28px;color:#8491ac;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:16px;background:#030611e8;backdrop-filter:blur(8px)}.modal.open{display:flex}.modalbox{width:min(850px,100%);height:min(86vh,800px);display:flex;flex-direction:column;background:#131b2e;border:1px solid #455273;border-radius:16px;overflow:hidden}.modalhead{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.modal iframe{border:0;flex:1;background:white}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b45;border:1px solid #52617d;padding:11px 16px;border-radius:11px;font-size:12px;z-index:10;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}@media(max-width:740px){.hero{padding-top:35px}.workspace{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.panel{padding:15px}}@media(max-width:430px){.wrap{width:calc(100% - 22px)}.brandbox{padding:17px 19px}.file{grid-template-columns:13px 40px minmax(0,1fr) auto;gap:6px}.thumb{width:40px;height:40px}.mini{width:24px;height:26px}.features{grid-template-columns:1fr}.tab{padding:11px 13px}}
+</style></head>
 <body>
-<header class="wrap topbar">
-  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 13h6M10 17h6"/></svg></span><span>DK TOOLS<small>PDF WORKSPACE</small></span></a>
-  <div class="topright"><i class="dot"></i> Free · Private · No sign-up</div>
-</header>
 <main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">✦ SIMPLE. FAST. SECURE.</div>
-    <h1>Your photos,<br><span class="gradient">one perfect PDF.</span></h1>
-    <p>Turn images into a polished PDF in seconds. Arrange pages, fine-tune the layout and download — all without uploading your files.</p>
-  </section>
-  <nav class="tabs" aria-label="PDF tools">
-    <button class="tab active" id="imageTab">▧ Images to PDF</button>
-    <button class="tab" id="mergeTab">＋ Merge PDFs</button>
-  </nav>
-  <section class="workspace" id="imageWorkspace">
-    <div class="panel">
-      <div class="panel-head"><div><h2>Add your photos</h2><div class="sub">Choose images and arrange them in your preferred order.</div></div><span class="count" id="photoCount">0 images</span></div>
-      <div class="dropzone" id="dropzone">
-        <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></div>
-        <strong>Drop images here</strong><p>or browse photos from your device</p>
-        <button class="primary" id="browseBtn">＋ Choose images</button>
-        <div class="hint">JPG, PNG, WEBP and other browser-supported image formats</div>
-        <input id="imageInput" type="file" accept="image/*" multiple hidden>
-      </div>
-      <div class="filelist" id="fileList"><div class="empty" id="emptyState">Your selected photos will appear here.</div></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="hint" style="margin:0">Tip: drag photos to reorder them.</span><button class="ghost" id="clearBtn" style="padding:8px 11px">Clear all</button></div>
-    </div>
-    <aside class="panel settings">
-      <h2>PDF settings</h2><div class="sub">Customize your document output.</div>
-      <div class="setting"><label>Page size <span>Paper format</span></label><select id="paper"><option value="a4">A4 — 210 × 297 mm</option><option value="a3">A3 — 297 × 420 mm</option><option value="letter">Letter — 8.5 × 11 in</option><option value="legal">Legal — 8.5 × 14 in</option></select></div>
-      <div class="setting"><label>Orientation</label><div class="seg"><button class="selected" data-orient="portrait">▯ Portrait</button><button data-orient="landscape">▱ Landscape</button></div></div>
-      <div class="setting"><label>Image fit</label><div class="seg"><button class="selected" data-fit="contain">Fit (show all)</button><button data-fit="cover">Fill (crop)</button></div></div>
-      <div class="setting"><label>Page margin <span id="marginValue">10 mm</span></label><input class="range" id="margin" type="range" min="0" max="30" value="10"></div>
-      <div class="setting"><label>Image quality <span id="qualityValue">85%</span></label><input class="range" id="quality" type="range" min="40" max="100" value="85"></div>
-      <div class="setting"><label>PDF filename</label><input id="filename" type="text" value="my-photos" maxlength="70" placeholder="my-photos"></div>
-      <label class="checkrow"><input id="onePerPage" type="checkbox" checked> One photo per page</label>
-      <button class="primary generate" id="generateBtn">↓ Generate PDF</button>
-      <button class="secondary" id="previewBtn" style="width:100%;margin-top:9px" disabled>◉ Preview PDF</button>
-      <div class="status" id="status" aria-live="polite">Add at least one photo to get started.</div>
-      <div class="privacy"><span>♢</span><span><b>Your files stay on your device.</b><br>Photos are processed locally in your browser. Nothing is sent to a server.</span></div>
-    </aside>
-  </section>
-  <section class="panel merge-panel" id="mergeWorkspace">
-    <div class="panel-head"><div><h2>Merge PDF files</h2><div class="sub">Combine multiple PDFs into one document, in the order you choose.</div></div><span class="count" id="pdfCount">0 PDFs</span></div>
-    <div class="dropzone merge-drop" id="pdfDrop">
-      <div class="upload-icon">▤</div><strong>Drop PDF files here</strong><p>or select PDFs from your device</p>
-      <button class="primary" id="pdfBrowse">＋ Choose PDF files</button><input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden>
-      <div class="hint">PDF files only · Your documents stay on this device</div>
-    </div>
-    <div class="merge-list" id="pdfList"><div class="empty">Selected PDF files will appear here.</div></div>
-    <button class="primary" id="mergeBtn" disabled>＋ Merge and download PDFs</button>
-    <div class="status" id="mergeStatus">Select at least two PDF files.</div>
-    <div class="privacy"><span>♢</span><span><b>Private processing.</b><br>PDF files are merged locally in your browser. Encrypted or password-protected PDFs may not be supported.</span></div>
-  </section>
-  <section class="features">
-    <div class="feature"><div class="ficon">↕</div><div><b>Easy page ordering</b><span>Drag and arrange your photos.</span></div></div>
-    <div class="feature"><div class="ficon">⟳</div><div><b>Rotate & adjust</b><span>Fix photo orientation before export.</span></div></div>
-    <div class="feature"><div class="ficon">▤</div><div><b>Flexible page sizes</b><span>A4, A3, Letter and Legal formats.</span></div></div>
-    <div class="feature"><div class="ficon">◉</div><div><b>Preview before saving</b><span>Check the PDF before downloading.</span></div></div>
-    <div class="feature"><div class="ficon">⚡</div><div><b>Fast & free</b><span>No account, subscription or watermark.</span></div></div>
-    <div class="feature"><div class="ficon">♢</div><div><b>Privacy first</b><span>Files never leave your browser.</span></div></div>
-  </section>
-</main>
-<footer class="wrap"><span>© <span id="year"></span> DK Tools · Made for everyone.</span><span>Free online PDF tools · No account required</span></footer>
-<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="PDF preview"><div class="modalbox"><div class="modalhead"><span>PDF Preview</span><button class="close" id="closePreview">✕ Close</button></div><iframe id="pdfFrame" title="Generated PDF preview"></iframe></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<section class="hero">
+<div class="brandbox"><h1>DK PHOTO TO PDF</h1><small>YOUR PHOTOS · ONE PERFECT PDF</small></div>
+<div class="welcome"><strong>Welcome to DK Photo to PDF ✨</strong><p>Make a beautiful PDF from your photos in just a few taps. Simple, quick and private.</p></div>
+<div class="ticker" aria-label="Fast, simple, private"><span>FAST • SIMPLE • PRIVATE • FREE</span><span>YOUR PHOTOS STAY ON YOUR DEVICE</span><span>FIT EVERY PHOTO • NEVER CROP</span><span>CREATE • PREVIEW • DOWNLOAD</span></div>
+</section>
+<nav class="tabs" aria-label="PDF tools"><button class="tab active" id="imageTab">▧ Photos to PDF</button><button class="tab" id="mergeTab">＋ PDF Merger</button></nav>
+<section class="workspace" id="imageWorkspace">
+<div class="panel"><div class="head"><div><h2>Select your photos</h2><div class="sub">Add multiple images, preview and arrange them.</div></div><span class="count" id="photoCount">0 photos</span></div>
+<div class="drop" id="dropzone"><div class="uploadIcon">↥</div><strong>Choose photos from your device</strong><p>Tap below or drop your images here</p><button class="btn create" id="browseBtn">＋ Choose Photos</button><input id="imageInput" type="file" accept="image/*" multiple hidden><div class="hint">JPG · PNG · WEBP · HEIC if supported by your browser</div></div>
+<div class="list" id="fileList"><div class="empty">Your photo previews will appear here.</div></div>
+<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="clearBtn">Clear photos</button></div>
+</div>
+<aside class="panel settings"><h2>PDF settings</h2><div class="sub">Choose how your pages should look.</div>
+<div class="setting"><label>Page size <span>Paper format</span></label><select id="paper"><option value="a4">A4 — 210 × 297 mm</option><option value="letter">US Letter — 216 × 279 mm</option><option value="a3">A3 — 297 × 420 mm</option><option value="original">Original photo proportions</option></select></div>
+<div class="setting"><label>Orientation</label><div class="seg"><button class="selected" data-orient="portrait">▯ Portrait</button><button data-orient="landscape">▱ Landscape</button></div></div>
+<div class="setting"><label>Page margin <span id="marginValue">8 mm</span></label><input class="range" id="margin" type="range" min="0" max="30" value="8"></div>
+<div class="setting"><label>Image quality <span id="qualityValue">92%</span></label><input class="range" id="quality" type="range" min="50" max="100" value="92"></div>
+<div class="check"><input id="onePerPage" type="checkbox" checked disabled><label for="onePerPage">One full photo per page</label></div>
+<button class="btn create generate" id="generateBtn" disabled>✦ Create & Download PDF</button><button class="btn secondary" id="previewBtn" style="width:100%;margin-top:9px" disabled>◉ Preview PDF</button>
+<div class="status" id="status" aria-live="polite">Choose photos to get started.</div><div class="privacy"><b>🔒 Private by design</b><br>Your photos are processed on this device. No photo uploads to our server. Temporary processing data is cleared after download.</div>
+</aside></section>
+<section class="panel merge" id="mergeWorkspace"><div class="head"><div><h2>Merge PDF files</h2><div class="sub">Combine several PDFs into one document.</div></div><span class="count" id="pdfCount">0 files</span></div>
+<div class="drop" id="pdfDrop"><div class="uploadIcon">▤</div><strong>Select PDF files from your device</strong><p>Add two or more PDF files to combine them.</p><button class="btn create" id="pdfBrowse">＋ Choose PDF Files</button><input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden><div class="hint">PDF only · Files remain on your device</div></div>
+<div class="list" id="pdfList"><div class="empty">Your selected PDF files will appear here.</div></div>
+<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="clearPdfs">Clear files</button></div>
+<button class="btn create generate" id="mergeBtn" disabled>＋ Merge & Download PDF</button><div class="status" id="mergeStatus">Select at least two PDF files.</div><div class="privacy"><b>🔒 Local PDF merging</b><br>PDFs are combined in your browser. Password-protected or encrypted files may not be supported.</div></section>
+<section class="features"><div class="feature"><b>✧ Full photo, no crop</b><span>Every image keeps its proportions and fits inside the page.</span></div><div class="feature"><b>↕ Arrange & rotate</b><span>Put photos in the order you want and rotate them.</span></div><div class="feature"><b>◉ Preview first</b><span>Check your PDF before saving it.</span></div><div class="feature"><b>＋ Merge PDFs</b><span>Combine multiple PDF documents in one place.</span></div><div class="feature"><b>⚡ Free to use</b><span>No account, watermark or subscription.</span></div><div class="feature"><b>♢ Privacy first</b><span>Files stay in your browser, not on our server.</span></div></section>
+<footer><span>© <span id="year"></span> DK Photo to PDF</span><span>Made with care · Free & private</span></footer></main>
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="PDF preview"><div class="modalbox"><div class="modalhead"><span>PDF Preview</span><button class="btn secondary" id="closePreview">Close ✕</button></div><iframe id="pdfFrame" title="PDF preview"></iframe></div></div><div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const state = { images: [], pdfs: [], orientation: 'portrait', fit: 'contain', pdfBlob: null, pdfUrl: null, dragIndex: null };
-  const imageInput = $('imageInput'), pdfInput = $('pdfInput');
-  const formatBytes = n => n < 1024*1024 ? (n/1024).toFixed(0)+' KB' : (n/1024/1024).toFixed(1)+' MB';
-  const toast = msg => { $('toast').textContent=msg; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),2400); };
-  $('year').textContent = new Date().getFullYear();
-  function switchTab(merge) {
-    $('imageTab').classList.toggle('active',!merge); $('mergeTab').classList.toggle('active',merge);
-    $('imageWorkspace').style.display=merge?'none':'grid'; $('mergeWorkspace').style.display=merge?'block':'none';
-  }
-  $('imageTab').addEventListener('click',()=>switchTab(false)); $('mergeTab').addEventListener('click',()=>switchTab(true));
-  $('browseBtn').addEventListener('click',()=>imageInput.click());
-  $('dropzone').addEventListener('click',e=>{if(!e.target.closest('button')) imageInput.click();});
-  imageInput.addEventListener('change',e=>{addImages(e.target.files);e.target.value='';});
-  function addImages(files) {
-    const list=[...files].filter(f=>f.type.startsWith('image/'));
-    if(!list.length){toast('Please select supported image files.');return;}
-    list.forEach(file=>state.images.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),file,rotation:0,url:URL.createObjectURL(file)}));
-    renderImages();
-  }
-  ['dragenter','dragover'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.add('over');}));
-  ['dragleave','drop'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.remove('over');}));
-  $('dropzone').addEventListener('drop',e=>addImages(e.dataTransfer.files));
-  function renderImages(){
-    $('photoCount').textContent=state.images.length+' image'+(state.images.length===1?'':'s');
-    $('fileList').innerHTML='';
-    if(!state.images.length){$('fileList').innerHTML='<div class="empty">Your selected photos will appear here.</div>';$('generateBtn').disabled=true;$('previewBtn').disabled=true;$('status').textContent='Add at least one photo to get started.';return;}
-    state.images.forEach((item,index)=>{
-      const row=document.createElement('div');row.className='file';row.draggable=true;row.dataset.index=index;
-      const drag=document.createElement('span');drag.className='drag';drag.textContent='⠿';drag.title='Drag to reorder';
-      const img=document.createElement('img');img.className='thumb';img.src=item.url;img.alt='';
-      const info=document.createElement('div');info.style.minWidth='0';const name=document.createElement('div');name.className='filename';name.textContent=item.file.name;const size=document.createElement('div');size.className='filesize';size.textContent=formatBytes(item.file.size)+' · '+(item.rotation?item.rotation+'°':'Original');info.append(name,size);
-      const actions=document.createElement('div');actions.className='fileactions';
-      [['↑','Move up',()=>moveImage(index,-1)],['↓','Move down',()=>moveImage(index,1)],['↻','Rotate',()=>{item.rotation=(item.rotation+90)%360;renderImages();}],['×','Remove',()=>removeImage(index)]].forEach(([label,title,fn])=>{const b=document.createElement('button');b.className='mini'+(label==='×'?' remove':'');b.textContent=label;b.title=title;b.addEventListener('click',fn);actions.append(b);});
-      row.append(drag,img,info,actions);
-      row.addEventListener('dragstart',e=>{state.dragIndex=index;e.dataTransfer.effectAllowed='move';});
-      row.addEventListener('dragover',e=>{e.preventDefault();row.style.borderColor='#8978ff';});
-      row.addEventListener('dragleave',()=>row.style.borderColor='');
-      row.addEventListener('drop',e=>{e.preventDefault();row.style.borderColor='';const from=state.dragIndex;if(from===null||from===index)return;const moved=state.images.splice(from,1)[0];state.images.splice(index,0,moved);state.dragIndex=null;renderImages();});
-      $('fileList').append(row);
-    });
-    $('generateBtn').disabled=false;$('status').textContent='Ready to create your PDF.';
-  }
-  function moveImage(i,delta){const j=i+delta;if(j<0||j>=state.images.length)return;[state.images[i],state.images[j]]=[state.images[j],state.images[i]];renderImages();}
-  function removeImage(i){URL.revokeObjectURL(state.images[i].url);state.images.splice(i,1);renderImages();}
-  $('clearBtn').addEventListener('click',()=>{state.images.forEach(x=>URL.revokeObjectURL(x.url));state.images=[];state.pdfBlob=null;$('pdfPreview');renderImages();});
-  $('margin').addEventListener('input',e=>$('marginValue').textContent=e.target.value+' mm');
-  $('quality').addEventListener('input',e=>$('qualityValue').textContent=e.target.value+'%');
-  document.querySelectorAll('[data-orient]').forEach(b=>b.addEventListener('click',()=>{state.orientation=b.dataset.orient;document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('selected',x===b));}));
-  document.querySelectorAll('[data-fit]').forEach(b=>b.addEventListener('click',()=>{state.fit=b.dataset.fit;document.querySelectorAll('[data-fit]').forEach(x=>x.classList.toggle('selected',x===b));}));
-  function loadImage(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not read one of the selected images.'));img.src=url;});}
-  async function imageAsJpeg(item,quality){
-    const img=await loadImage(item.url);const rotated=Math.abs(item.rotation%180)===90;const canvas=document.createElement('canvas');canvas.width=rotated?img.height:img.width;canvas.height=rotated?img.width:img.height;
-    const ctx=canvas.getContext('2d');ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(item.rotation*Math.PI/180);ctx.drawImage(img,-img.width/2,-img.height/2);
-    return {data:canvas.toDataURL('image/jpeg',quality),width:canvas.width,height:canvas.height};
-  }
-  async function buildPdf(){
-    if(!state.images.length)throw new Error('Add at least one photo first.');
-    if(!window.jspdf?.jsPDF)throw new Error('PDF library did not load. Check your internet connection and reload.');
-    const sizes={a4:[210,297],a3:[297,420],letter:[215.9,279.4],legal:[215.9,355.6]};
-    let [pw,ph]=sizes[$('paper').value];if(state.orientation==='landscape')[pw,ph]=[ph,pw];
-    const margin=Number($('margin').value),quality=Number($('quality').value)/100;
-    const doc=new window.jspdf.jsPDF({orientation:state.orientation,unit:'mm',format:$('paper').value,compress:true});
-    for(let i=0;i<state.images.length;i++){
-      $('status').textContent='Preparing image '+(i+1)+' of '+state.images.length+'…';
-      const pic=await imageAsJpeg(state.images[i],quality);
-      if(i>0)doc.addPage();
-      const boxW=pw-2*margin,boxH=ph-2*margin;
-      let w=boxW,h=boxH;
-      if(state.fit==='contain'){const ratio=Math.min(boxW/pic.width,boxH/pic.height);w=pic.width*ratio;h=pic.height*ratio;}
-      else {const ratio=Math.max(boxW/pic.width,boxH/pic.height);w=pic.width*ratio;h=pic.height*ratio;}
-      const x=(pw-w)/2,y=(ph-h)/2;
-      if(state.fit==='cover'){
-        const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*3));c.height=Math.max(1,Math.round(h*3));const cx=c.getContext('2d');const scale=Math.max(c.width/pic.width,c.height/pic.height);const dw=pic.width*scale,dh=pic.height*scale;cx.drawImage(await loadImage(pic.data),(c.width-dw)/2,(c.height-dh)/2,dw,dh);doc.addImage(c.toDataURL('image/jpeg',quality),'JPEG',margin,margin,boxW,boxH,undefined,'FAST');
-      } else doc.addImage(pic.data,'JPEG',x,y,w,h,undefined,'FAST');
-    }
-    return doc.output('blob');
-  }
-  function showPreview(blob){
-    if(state.pdfUrl)URL.revokeObjectURL(state.pdfUrl);state.pdfBlob=blob;state.pdfUrl=URL.createObjectURL(blob);$('pdfFrame').src=state.pdfUrl;$('previewModal').classList.add('open');$('previewBtn').disabled=false;
-  }
-  $('generateBtn').addEventListener('click',async()=>{
-    const btn=$('generateBtn');btn.disabled=true;btn.textContent='Creating PDF…';
-    try{const blob=await buildPdf();state.pdfBlob=blob;showPreview(blob);const filename=($('filename').value.trim()||'my-photos').replace(/[\\/:*?"<>|]+/g,'-');const a=document.createElement('a');a.href=state.pdfUrl;a.download=filename.toLowerCase().endsWith('.pdf')?filename:filename+'.pdf';a.click();$('status').textContent='Your PDF is ready and downloaded.';toast('PDF created successfully!');}
-    catch(err){$('status').textContent=err.message||'Something went wrong.';toast(err.message||'Could not create PDF.');}
-    finally{btn.disabled=!state.images.length;btn.textContent='↓ Generate PDF';}
-  });
-  $('previewBtn').addEventListener('click',async()=>{if(state.pdfBlob){showPreview(state.pdfBlob);return;}toast('Generate a PDF first to preview it.');});
-  $('closePreview').addEventListener('click',()=>$('previewModal').classList.remove('open'));
-  $('previewModal').addEventListener('click',e=>{if(e.target===$('previewModal'))$('previewModal').classList.remove('open');});
-  window.addEventListener('beforeunload',()=>{state.images.forEach(x=>URL.revokeObjectURL(x.url));if(state.pdfUrl)URL.revokeObjectURL(state.pdfUrl);});
-
-  $('pdfBrowse').addEventListener('click',()=>pdfInput.click());
-  $('pdfDrop').addEventListener('click',e=>{if(!e.target.closest('button'))pdfInput.click();});
-  pdfInput.addEventListener('change',e=>{addPdfs(e.target.files);e.target.value='';});
-  ['dragenter','dragover'].forEach(ev=>$('pdfDrop').addEventListener(ev,e=>{e.preventDefault();$('pdfDrop').classList.add('over');}));
-  ['dragleave','drop'].forEach(ev=>$('pdfDrop').addEventListener(ev,e=>{e.preventDefault();$('pdfDrop').classList.remove('over');}));
-  $('pdfDrop').addEventListener('drop',e=>addPdfs(e.dataTransfer.files));
-  function addPdfs(files){[...files].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')).forEach(file=>state.pdfs.push({id:String(Date.now()+Math.random()),file}));renderPdfs();}
-  function renderPdfs(){
-    $('pdfCount').textContent=state.pdfs.length+' PDF'+(state.pdfs.length===1?'':'s');$('pdfList').innerHTML='';
-    if(!state.pdfs.length){$('pdfList').innerHTML='<div class="empty">Selected PDF files will appear here.</div>';}
-    state.pdfs.forEach((item,i)=>{const row=document.createElement('div');row.className='merge-file';const left=document.createElement('span');left.textContent='▤ '+item.file.name;const right=document.createElement('span');right.style.display='flex';right.style.gap='10px';const size=document.createElement('small');size.textContent=formatBytes(item.file.size);const del=document.createElement('button');del.className='mini remove';del.textContent='×';del.addEventListener('click',()=>{state.pdfs.splice(i,1);renderPdfs();});right.append(size,del);row.append(left,right);$('pdfList').append(row);});
-    $('mergeBtn').disabled=state.pdfs.length<2;$('mergeStatus').textContent=state.pdfs.length<2?'Select at least two PDF files.':'Ready to merge '+state.pdfs.length+' files.';
-  }
-  $('mergeBtn').addEventListener('click',async()=>{
-    const btn=$('mergeBtn');btn.disabled=true;btn.textContent='Merging PDFs…';
-    try{
-      if(!window.PDFLib)throw new Error('PDF merge library did not load. Check your internet connection.');
-      const merged=await PDFLib.PDFDocument.create();
-      for(let i=0;i<state.pdfs.length;i++){
-        $('mergeStatus').textContent='Adding '+(i+1)+' of '+state.pdfs.length+'…';
-        const bytes=await state.pdfs[i].file.arrayBuffer();const source=await PDFLib.PDFDocument.load(bytes);const pages=await merged.copyPages(source,source.getPageIndices());pages.forEach(p=>merged.addPage(p));
-      }
-      const bytes=await merged.save();const blob=new Blob([bytes],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='merged-document.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('mergeStatus').textContent='Merged PDF downloaded successfully.';toast('PDF files merged successfully!');
-    }catch(err){$('mergeStatus').textContent=err.message||'Could not merge these PDFs.';toast(err.message||'Merge failed.');}
-    finally{btn.disabled=state.pdfs.length<2;btn.textContent='＋ Merge and download PDFs';}
-  });
-  renderImages();renderPdfs();
+(()=>{'use strict';
+const $=id=>document.getElementById(id),state={images:[],pdfs:[],orientation:'portrait',pdfBlob:null,pdfUrl:null,dragIndex:null};
+const bytes=n=>n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)};
+$('year').textContent=new Date().getFullYear();
+function nextName(key,prefix){let n=Number(localStorage.getItem(key)||0)+1;localStorage.setItem(key,String(n));return prefix+n+'.pdf'}
+function switchTab(merge){$('imageTab').classList.toggle('active',!merge);$('mergeTab').classList.toggle('active',merge);$('imageWorkspace').style.display=merge?'none':'grid';$('mergeWorkspace').style.display=merge?'block':'none'}
+$('imageTab').onclick=()=>switchTab(false);$('mergeTab').onclick=()=>switchTab(true);
+function revokePdf(){if(state.pdfUrl)URL.revokeObjectURL(state.pdfUrl);state.pdfUrl=null;state.pdfBlob=null;$('pdfFrame').removeAttribute('src');$('previewBtn').disabled=true}
+function clearImages(){state.images.forEach(x=>URL.revokeObjectURL(x.url));state.images=[];revokePdf();renderImages()}
+$('browseBtn').onclick=()=>$('imageInput').click();$('dropzone').onclick=e=>{if(!e.target.closest('button'))$('imageInput').click()};
+$('imageInput').onchange=e=>{addImages(e.target.files);e.target.value=''};
+function addImages(files){const valid=[...files].filter(f=>f.type.startsWith('image/'));if(!valid.length){toast('Choose supported image files.');return}valid.forEach(file=>state.images.push({file,url:URL.createObjectURL(file),rotation:0,id:Math.random().toString(36).slice(2)}));revokePdf();renderImages()}
+['dragenter','dragover'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.add('over')}));
+['dragleave','drop'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.remove('over')}));
+$('dropzone').ondrop=e=>addImages(e.dataTransfer.files);
+function renderImages(){$('photoCount').textContent=state.images.length+' photo'+(state.images.length===1?'':'s');$('fileList').innerHTML='';if(!state.images.length){$('fileList').innerHTML='<div class="empty">Your photo previews will appear here.</div>';$('generateBtn').disabled=true;$('status').textContent='Choose photos to get started.';return}
+state.images.forEach((it,i)=>{const row=document.createElement('div');row.className='file';row.draggable=true;const drag=document.createElement('span');drag.textContent='⠿';drag.style.color='#8491ac';const img=document.createElement('img');img.className='thumb';img.src=it.url;img.style.transform='rotate('+it.rotation+'deg)';const info=document.createElement('div');info.style.minWidth='0';const name=document.createElement('div');name.className='fname';name.textContent=it.file.name;const meta=document.createElement('div');meta.className='fmeta';meta.textContent=bytes(it.file.size)+' · '+(it.rotation?it.rotation+'°':'Original');info.append(name,meta);const actions=document.createElement('div');actions.className='actions';[['↑',()=>move(i,-1)],['↓',()=>move(i,1)],['↻',()=>{it.rotation=(it.rotation+90)%360;revokePdf();renderImages()}],['×',()=>remove(i)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='mini'+(t==='×'?' remove':'');b.textContent=t;b.onclick=fn;actions.append(b)});row.append(drag,img,info,actions);row.ondragstart=()=>{state.dragIndex=i};row.ondragover=e=>e.preventDefault();row.ondrop=e=>{e.preventDefault();const from=state.dragIndex;if(from===null||from===i)return;const v=state.images.splice(from,1)[0];state.images.splice(i,0,v);state.dragIndex=null;revokePdf();renderImages()};$('fileList').append(row)});
+$('generateBtn').disabled=false;$('status').textContent='Ready to create your PDF.'}
+function move(i,d){const j=i+d;if(j<0||j>=state.images.length)return;[state.images[i],state.images[j]]=[state.images[j],state.images[i]];revokePdf();renderImages()}
+function remove(i){URL.revokeObjectURL(state.images[i].url);state.images.splice(i,1);revokePdf();renderImages()}
+$('clearBtn').onclick=clearImages;
+$('margin').oninput=e=>$('marginValue').textContent=e.target.value+' mm';$('quality').oninput=e=>$('qualityValue').textContent=e.target.value+'%';
+document.querySelectorAll('[data-orient]').forEach(b=>b.onclick=()=>{state.orientation=b.dataset.orient;document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('selected',x===b));revokePdf()});
+function loadImage(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error('Could not read an image.'));im.src=src})}
+async function raster(it,q){const im=await loadImage(it.url),rot=it.rotation%180!==0,c=document.createElement('canvas');c.width=rot?im.height:im.width;c.height=rot?im.width:im.height;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(it.rotation*Math.PI/180);x.drawImage(im,-im.width/2,-im.height/2);return{data:c.toDataURL('image/jpeg',q),w:c.width,h:c.height}}
+async function buildPdf(){if(!window.jspdf?.jsPDF)throw Error('PDF engine did not load. Check your internet connection.');if(!state.images.length)throw Error('Choose at least one photo.');const paper=$('paper').value,base={a4:[210,297],letter:[215.9,279.4],a3:[297,420]},margin=Number($('margin').value),quality=Number($('quality').value)/100;let doc=null;
+for(let i=0;i<state.images.length;i++){$('status').textContent='Preparing photo '+(i+1)+' of '+state.images.length+'…';const pic=await raster(state.images[i],quality);let pw,ph;if(paper==='original'){pw=pic.w*0.264583;ph=pic.h*0.264583;if(state.orientation==='landscape'&&ph>pw)[pw,ph]=[ph,pw];if(state.orientation==='portrait'&&pw>ph)[pw,ph]=[ph,pw]}else{[pw,ph]=base[paper];if(state.orientation==='landscape')[pw,ph]=[ph,pw]}
+if(!doc)doc=new window.jspdf.jsPDF({orientation:pw>ph?'landscape':'portrait',unit:'mm',format:[pw,ph],compress:true});else doc.addPage([pw,ph],pw>ph?'landscape':'portrait');
+const maxW=Math.max(1,pw-2*margin),maxH=Math.max(1,ph-2*margin),scale=Math.min(maxW/pic.w,maxH/pic.h),w=pic.w*scale,h=pic.h*scale;doc.addImage(pic.data,'JPEG',(pw-w)/2,(ph-h)/2,w,h,undefined,'FAST')}
+return doc.output('blob')}
+function preview(blob){if(state.pdfUrl)URL.revokeObjectURL(state.pdfUrl);state.pdfBlob=blob;state.pdfUrl=URL.createObjectURL(blob);$('pdfFrame').src=state.pdfUrl;$('previewBtn').disabled=false;$('previewModal').classList.add('open')}
+$('generateBtn').onclick=async()=>{const b=$('generateBtn');b.disabled=true;b.textContent='Creating your PDF…';try{const blob=await buildPdf();preview(blob);const filename=nextName('dkPhotoPdfCounter','DK-PDF-');const url=state.pdfUrl,a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();$('status').textContent='Downloaded '+filename;toast('Your PDF is ready: '+filename);clearImages()}catch(e){$('status').textContent=e.message||'Could not create PDF.';toast(e.message||'PDF creation failed.')}finally{b.textContent='✦ Create & Download PDF';b.disabled=!state.images.length}};
+$('previewBtn').onclick=()=>state.pdfBlob?preview(state.pdfBlob):toast('Create a PDF first.');$('closePreview').onclick=()=>$('previewModal').classList.remove('open');$('previewModal').onclick=e=>{if(e.target===$('previewModal'))$('previewModal').classList.remove('open')};
+$('pdfBrowse').onclick=()=>$('pdfInput').click();$('pdfDrop').onclick=e=>{if(!e.target.closest('button'))$('pdfInput').click()};$('pdfInput').onchange=e=>{addPdfs(e.target.files);e.target.value=''};
+['dragenter','dragover'].forEach(ev=>$('pdfDrop').addEventListener(ev,e=>{e.preventDefault();$('pdfDrop').classList.add('over')}));['dragleave','drop'].forEach(ev=>$('pdfDrop').addEventListener(ev,e=>{e.preventDefault();$('pdfDrop').classList.remove('over')}));$('pdfDrop').ondrop=e=>addPdfs(e.dataTransfer.files);
+function addPdfs(files){[...files].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')).forEach(file=>state.pdfs.push({file}));renderPdfs()}
+function renderPdfs(){$('pdfCount').textContent=state.pdfs.length+' file'+(state.pdfs.length===1?'':'s');$('pdfList').innerHTML='';if(!state.pdfs.length)$('pdfList').innerHTML='<div class="empty">Your selected PDF files will appear here.</div>';state.pdfs.forEach((it,i)=>{const row=document.createElement('div');row.className='mergeFile';const name=document.createElement('span');name.textContent='▤ '+it.file.name;const right=document.createElement('span');right.style.display='flex';right.style.alignItems='center';right.style.gap='10px';const size=document.createElement('small');size.textContent=bytes(it.file.size);const del=document.createElement('button');del.className='mini remove';del.textContent='×';del.onclick=()=>{state.pdfs.splice(i,1);renderPdfs()};right.append(size,del);row.append(name,right);$('pdfList').append(row)});$('mergeBtn').disabled=state.pdfs.length<2;$('mergeStatus').textContent=state.pdfs.length<2?'Select at least two PDF files.':'Ready to merge '+state.pdfs.length+' PDFs.'}
+$('clearPdfs').onclick=()=>{state.pdfs=[];renderPdfs()};
+$('mergeBtn').onclick=async()=>{const b=$('mergeBtn');b.disabled=true;b.textContent='Merging PDFs…';try{if(!window.PDFLib)throw Error('PDF merger did not load. Check your internet connection.');const merged=await PDFLib.PDFDocument.create();for(let i=0;i<state.pdfs.length;i++){$('mergeStatus').textContent='Merging file '+(i+1)+' of '+state.pdfs.length+'…';const src=await PDFLib.PDFDocument.load(await state.pdfs[i].file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}const blob=new Blob([await merged.save()],{type:'application/pdf'}),url=URL.createObjectURL(blob),filename=nextName('dkMergedPdfCounter','DK-MERGED-'),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('mergeStatus').textContent='Downloaded '+filename;toast('Merged PDF downloaded: '+filename);$('pdfs')?.replaceChildren();state.pdfs=[];renderPdfs()}catch(e){$('mergeStatus').textContent=e.message||'Could not merge PDFs.';toast(e.message||'PDF merge failed.')}finally{b.textContent='＋ Merge & Download PDF';b.disabled=state.pdfs.length<2}};
+window.addEventListener('beforeunload',()=>{state.images.forEach(x=>URL.revokeObjectURL(x.url));if(state.pdfUrl)URL.revokeObjectURL(state.pdfUrl)});
+renderImages();renderPdfs();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
